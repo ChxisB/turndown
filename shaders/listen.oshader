@@ -1,0 +1,12 @@
+// Listening drains the colour and adds grain.
+shader_type canvas_item;
+
+uniform sampler2D screen : hint_screen_texture, filter_linear;
+uniform float amount : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+	vec3 colour = textureLod(screen, SCREEN_UV, 0.0).rgb;
+	float grey = dot(colour, vec3(0.2126, 0.7152, 0.0722));
+	float grain = fract(sin(dot(SCREEN_UV + fract(TIME), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+	COLOR = vec4(mix(colour, vec3(grey), amount) + grain * 0.1 * amount, 1.0);
+}

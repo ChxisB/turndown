@@ -1,0 +1,21 @@
+// Letters that have been scraped at. Sized in title pixels, so a sharper screen wears them the same.
+shader_type canvas_item;
+
+float hash(vec2 at) {
+	return fract(sin(dot(at, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+float noise(vec2 at) {
+	vec2 cell = floor(at);
+	vec2 part = smoothstep(vec2(0.0), vec2(1.0), fract(at));
+	float top = mix(hash(cell), hash(cell + vec2(1.0, 0.0)), part.x);
+	float bottom = mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), part.x);
+	return mix(top, bottom, part.y);
+}
+
+void fragment() {
+	vec2 at = FRAGCOORD.xy * SCREEN_PIXEL_SIZE * vec2(1920.0, 1080.0);
+	float wear = noise(at / 11.0) * 0.65 + noise(at / 2.5) * 0.35;
+	float scratch = step(0.86, noise(vec2(at.x / 2.0, at.y / 46.0)));
+	COLOR.a *= smoothstep(0.24, 0.34, wear) * (1.0 - scratch * 0.75);
+}

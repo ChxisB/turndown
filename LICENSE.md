@@ -21,9 +21,9 @@ files below, which stay under their makers' terms.
 
 - `assets/models/`. The layout and models of [Skull Hotel](https://github.com/JamesHall38/skullhotel.io)
   by James Hall, MIT. Its author lists BlenderKit for the 3D models and AmbientCG
-  for the textures. The monster is from Mixamo.
-- `assets/sophia*`, `assets/manager*` and `assets/anim/`. Characters and
-  animation from Mixamo.
+  for the textures.
+- `assets/sophia*`, `assets/manager*`, `assets/anim/` and `assets/models/monster-opt*`.
+  Characters and animation by [Mixamo](https://www.mixamo.com), from Adobe.
 - `assets/models/flashlight/`. This work is based on
   "[Horror game] Flashlight [Download Game-ready]"
   (https://sketchfab.com/3d-models/horror-game-flashlight-download-game-ready-a8def4fb92ee4b3383726d053ff0f0e1)

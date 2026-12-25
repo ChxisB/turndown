@@ -1,0 +1,19 @@
+// The title's room: colour drained, edges and the side with the words sunk into black, grain and a bad lamp.
+shader_type canvas_item;
+
+uniform sampler2D screen : hint_screen_texture, filter_linear;
+
+float hash(vec2 at) {
+	return fract(sin(dot(at, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+	vec3 colour = textureLod(screen, SCREEN_UV, 0.0).rgb;
+	float grey = dot(colour, vec3(0.2126, 0.7152, 0.0722));
+	colour = mix(vec3(grey), colour, 0.35) * vec3(0.95, 0.86, 0.84);
+	float side = mix(0.1, 1.0, smoothstep(0.12, 0.62, SCREEN_UV.x));
+	float edge = smoothstep(0.85, 0.2, distance(SCREEN_UV, vec2(0.66, 0.42)));
+	float stutter = step(0.975, hash(vec2(floor(TIME * 12.0), 1.0))) * 0.55;
+	float grain = hash(SCREEN_UV + fract(TIME)) - 0.5;
+	COLOR = vec4(colour * side * edge * (1.0 - stutter) + grain * 0.07, 1.0);
+}

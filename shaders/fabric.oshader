@@ -1,0 +1,11 @@
+// Curtain cloth: the colour texture turned to grey, then tinted.
+shader_type spatial;
+render_mode cull_disabled;
+
+uniform sampler2D cloth : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec3 tint : source_color;
+
+void fragment() {
+	ALBEDO = vec3(dot(texture(cloth, UV * 5.0).rgb, vec3(0.299, 0.587, 0.114))) * tint;
+	ROUGHNESS = 1.0;
+}

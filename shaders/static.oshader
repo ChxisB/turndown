@@ -1,0 +1,9 @@
+// The TV with no channel: grain that changes 24 times a second.
+shader_type spatial;
+render_mode unshaded;
+
+void fragment() {
+	vec2 cell = floor(UV * vec2(240.0, 135.0));
+	float seed = dot(cell, vec2(12.9898, 78.233)) + floor(TIME * 24.0) * 37.719;
+	ALBEDO = vec3(fract(sin(seed) * 43758.5453) * 0.45);
+}

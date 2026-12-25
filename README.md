@@ -18,6 +18,11 @@ certificate, so macOS and Windows warn you the first time.
 
 Headphones help.
 
+## Open in Orblit
+
+Clone the repository, open the folder in the Orblit editor and press Play. The first import takes a
+minute or two.
+
 ## Play
 
 - W A S D or the arrows: walk. Shift: run. Space: jump.

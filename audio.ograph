@@ -1,0 +1,1248 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+functions = [{
+"frames": [],
+"name": "_start",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "../Game"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "constant",
+"parameters": {
+&"value": "game"
+},
+"position": Vector2(0, 510)
+}, {
+"id": 4,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(300, 170)
+}, {
+"id": 5,
+"kind": "set",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": "../Beast"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": "monster"
+},
+"position": Vector2(0, 340)
+}, {
+"id": 8,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(600, 170)
+}, {
+"id": 9,
+"kind": "set",
+"parameters": {
+&"name": "beast"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": "../Menu"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": "menu"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 12,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(900, 170)
+}, {
+"id": 13,
+"kind": "set",
+"parameters": {
+&"name": "screens"
+},
+"position": Vector2(900, 0)
+}],
+"wires": [[2, 0, 4, 0], [4, 0, 5, 1], [1, 0, 5, 0], [6, 0, 8, 0], [8, 0, 9, 1], [5, 0, 9, 0], [10, 0, 12, 0], [12, 0, 13, 1], [9, 0, 13, 0]]
+}, {
+"frames": [],
+"name": "_frame",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "delta",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "call_function",
+"parameters": {
+&"function": "score"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "call_function",
+"parameters": {
+&"function": "fright"
+},
+"position": Vector2(600, 0)
+}],
+"wires": [[1, 0, 2, 0], [2, 0, 3, 0]]
+}, {
+"frames": [],
+"name": "play",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "name",
+&"type": 4
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "AudioStreamPlayer"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 3,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "constant",
+"parameters": {
+&"value": 0.93
+},
+"position": Vector2(600, 680)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": 1.07
+},
+"position": Vector2(600, 510)
+}, {
+"id": 7,
+"kind": "query_utility",
+"parameters": {
+&"function": "randf_range"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 8,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 9,
+"kind": "set_property",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"property": "pitch_scale"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 10,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 11,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(900, 0)
+}],
+"wires": [[1, 1, 3, 0], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 7, 0], [6, 0, 7, 1], [8, 0, 9, 1], [7, 0, 9, 2], [4, 0, 9, 0], [10, 0, 11, 1], [9, 0, 11, 0]]
+}, {
+"frames": [],
+"name": "at",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "name",
+&"type": 4
+}, {
+&"name": "where",
+&"type": 9
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "AudioStreamPlayer3D"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 3,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "set_property",
+"parameters": {
+&"class": "AudioStreamPlayer3D",
+&"property": "global_position"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": 0.93
+},
+"position": Vector2(900, 680)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": 1.07
+},
+"position": Vector2(900, 510)
+}, {
+"id": 9,
+"kind": "query_utility",
+"parameters": {
+&"function": "randf_range"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 10,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 11,
+"kind": "set_property",
+"parameters": {
+&"class": "AudioStreamPlayer3D",
+&"property": "pitch_scale"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 12,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 13,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer3D",
+&"method": "play"
+},
+"position": Vector2(1200, 0)
+}],
+"wires": [[1, 1, 3, 0], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 6, 1], [1, 2, 6, 2], [4, 0, 6, 0], [7, 0, 9, 0], [8, 0, 9, 1], [10, 0, 11, 1], [9, 0, 11, 2], [6, 0, 11, 0], [12, 0, 13, 1], [11, 0, 13, 0]]
+}, {
+"frames": [],
+"name": "keep",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "name",
+&"type": 4
+}, {
+&"name": "on",
+&"type": 1
+}, {
+&"name": "where",
+&"type": 9
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "AudioStreamPlayer3D"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 3,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "set_property",
+"parameters": {
+&"class": "AudioStreamPlayer3D",
+&"property": "global_position"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(900, 340)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(900, 170)
+}, {
+"id": 9,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 10,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 11,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer3D",
+&"method": "stop"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 12,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 13,
+"kind": "get_property",
+"parameters": {
+&"class": "AudioStreamPlayer3D",
+&"property": "playing"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 15,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 16,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 17,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 18,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer3D",
+&"method": "play"
+},
+"position": Vector2(1800, 0)
+}],
+"wires": [[1, 1, 3, 0], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 6, 1], [1, 3, 6, 2], [4, 0, 6, 0], [1, 2, 8, 0], [7, 0, 8, 1], [8, 0, 9, 1], [6, 0, 9, 0], [10, 0, 11, 1], [9, 0, 11, 0], [12, 0, 13, 0], [13, 0, 15, 0], [14, 0, 15, 1], [15, 0, 16, 1], [9, 1, 16, 0], [17, 0, 18, 1], [16, 0, 18, 0]]
+}, {
+"frames": [],
+"name": "sustain",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "name",
+&"type": 4
+}, {
+&"name": "on",
+&"type": 1
+}, {
+&"name": "loudness",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "AudioStreamPlayer"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 3,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "set_property",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"property": "volume_linear"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(900, 340)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(900, 170)
+}, {
+"id": 9,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 10,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 11,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "stop"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 12,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 13,
+"kind": "get_property",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"property": "playing"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 15,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 16,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 17,
+"kind": "local",
+"parameters": {
+&"name": "player"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 18,
+"kind": "call_method",
+"parameters": {
+&"class": "AudioStreamPlayer",
+&"method": "play"
+},
+"position": Vector2(1800, 0)
+}],
+"wires": [[1, 1, 3, 0], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 6, 1], [1, 3, 6, 2], [4, 0, 6, 0], [1, 2, 8, 0], [7, 0, 8, 1], [8, 0, 9, 1], [6, 0, 9, 0], [10, 0, 11, 1], [9, 0, 11, 0], [12, 0, 13, 0], [13, 0, 15, 0], [14, 0, 15, 1], [15, 0, 16, 1], [9, 1, 16, 0], [17, 0, 18, 1], [16, 0, 18, 0]]
+}, {
+"frames": [],
+"name": "score",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "screens"
+},
+"position": Vector2(300, 850)
+}, {
+"id": 3,
+"kind": "constant",
+"parameters": {
+&"value": "state"
+},
+"position": Vector2(300, 680)
+}, {
+"id": 4,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(300, 510)
+}, {
+"id": 5,
+"kind": "constant",
+"parameters": {
+&"value": "playing"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 6,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(300, 170)
+}, {
+"id": 7,
+"kind": "set_local",
+"parameters": {
+&"name": "playing"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 8,
+"kind": "input_action",
+"parameters": {
+&"action": "listen",
+&"state": "pressed"
+},
+"position": Vector2(600, 680)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": 0.1
+},
+"position": Vector2(600, 510)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": 1.0
+},
+"position": Vector2(600, 340)
+}, {
+"id": 11,
+"kind": "select",
+"parameters": {},
+"position": Vector2(600, 170)
+}, {
+"id": 12,
+"kind": "set_local",
+"parameters": {
+&"name": "draw_back"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 13,
+"kind": "constant",
+"parameters": {
+&"value": 4
+},
+"position": Vector2(900, 680)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": 0
+},
+"position": Vector2(900, 510)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": 1
+},
+"position": Vector2(900, 340)
+}, {
+"id": 16,
+"kind": "operator",
+"parameters": {
+&"operator": "-"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 17,
+"kind": "count_loop",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 18,
+"kind": "set_local",
+"parameters": {
+&"name": "i"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 19,
+"kind": "constant",
+"parameters": {
+&"value": [0.35, 0.5, 0.2, 0.2]
+},
+"position": Vector2(1500, 850)
+}, {
+"id": 20,
+"kind": "local",
+"parameters": {
+&"name": "i"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 21,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 22,
+"kind": "local",
+"parameters": {
+&"name": "draw_back"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 23,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 24,
+"kind": "set_local",
+"parameters": {
+&"name": "loudness"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 25,
+"kind": "constant",
+"parameters": {
+&"value": ["layer_drone", "layer_pulse", "layer_pad", "layer_tense"]
+},
+"position": Vector2(1800, 2380)
+}, {
+"id": 26,
+"kind": "local",
+"parameters": {
+&"name": "i"
+},
+"position": Vector2(1800, 2210)
+}, {
+"id": 27,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1800, 2040)
+}, {
+"id": 28,
+"kind": "local",
+"parameters": {
+&"name": "playing"
+},
+"position": Vector2(1800, 1870)
+}, {
+"id": 29,
+"kind": "get",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(1800, 1700)
+}, {
+"id": 30,
+"kind": "constant",
+"parameters": {
+&"value": "done_count"
+},
+"position": Vector2(1800, 1530)
+}, {
+"id": 31,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(1800, 1360)
+}, {
+"id": 32,
+"kind": "constant",
+"parameters": {
+&"value": [1, 2, 4, 6]
+},
+"position": Vector2(1800, 1190)
+}, {
+"id": 33,
+"kind": "local",
+"parameters": {
+&"name": "i"
+},
+"position": Vector2(1800, 1020)
+}, {
+"id": 34,
+"kind": "query_builtin",
+"parameters": {
+&"type": "Array",
+&"method": "get"
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 35,
+"kind": "operator",
+"parameters": {
+&"operator": ">="
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 36,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 37,
+"kind": "select",
+"parameters": {},
+"position": Vector2(1800, 340)
+}, {
+"id": 38,
+"kind": "local",
+"parameters": {
+&"name": "loudness"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 39,
+"kind": "call_function",
+"parameters": {
+&"function": "sustain",
+&"pins": 3
+},
+"position": Vector2(1800, 0)
+}],
+"wires": [[2, 0, 4, 0], [3, 0, 4, 1], [4, 0, 6, 0], [5, 0, 6, 1], [6, 0, 7, 1], [1, 0, 7, 0], [8, 0, 11, 0], [9, 0, 11, 1], [10, 0, 11, 2], [11, 0, 12, 1], [7, 0, 12, 0], [13, 0, 16, 0], [15, 0, 16, 1], [14, 0, 17, 1], [16, 0, 17, 2], [12, 0, 17, 0], [17, 2, 18, 1], [17, 0, 18, 0], [19, 0, 21, 0], [20, 0, 21, 1], [21, 0, 23, 0], [22, 0, 23, 1], [23, 0, 24, 1], [18, 0, 24, 0], [25, 0, 27, 0], [26, 0, 27, 1], [29, 0, 31, 0], [30, 0, 31, 1], [32, 0, 34, 0], [33, 0, 34, 1], [31, 0, 35, 0], [34, 0, 35, 1], [28, 0, 37, 0], [35, 0, 37, 1], [36, 0, 37, 2], [27, 0, 39, 2], [37, 0, 39, 3], [38, 0, 39, 4], [24, 0, 39, 0]]
+}, {
+"frames": [],
+"name": "fright",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "set_local",
+"parameters": {
+&"name": "harsh"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "beast"
+},
+"position": Vector2(900, 850)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": "state"
+},
+"position": Vector2(900, 680)
+}, {
+"id": 7,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": "dead"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 9,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(900, 170)
+}, {
+"id": 10,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": 1.0
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 12,
+"kind": "set_local",
+"parameters": {
+&"name": "harsh"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 13,
+"kind": "get",
+"parameters": {
+&"name": "beast"
+},
+"position": Vector2(1500, 850)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": "shake"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 15,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 17,
+"kind": "operator",
+"parameters": {
+&"operator": ">"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 18,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 19,
+"kind": "constant",
+"parameters": {
+&"value": 0.1
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 20,
+"kind": "set_local",
+"parameters": {
+&"name": "harsh"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": "ambiance"
+},
+"position": Vector2(2100, 2380)
+}, {
+"id": 22,
+"kind": "get",
+"parameters": {
+&"name": "screens"
+},
+"position": Vector2(2100, 2210)
+}, {
+"id": 23,
+"kind": "constant",
+"parameters": {
+&"value": "state"
+},
+"position": Vector2(2100, 2040)
+}, {
+"id": 24,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(2100, 1870)
+}, {
+"id": 25,
+"kind": "constant",
+"parameters": {
+&"value": "playing"
+},
+"position": Vector2(2100, 1700)
+}, {
+"id": 26,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(2100, 1530)
+}, {
+"id": 27,
+"kind": "local",
+"parameters": {
+&"name": "harsh"
+},
+"position": Vector2(2100, 1360)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2100, 1190)
+}, {
+"id": 29,
+"kind": "operator",
+"parameters": {
+&"operator": ">"
+},
+"position": Vector2(2100, 1020)
+}, {
+"id": 30,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 31,
+"kind": "select",
+"parameters": {},
+"position": Vector2(2100, 680)
+}, {
+"id": 32,
+"kind": "local",
+"parameters": {
+&"name": "harsh"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 33,
+"kind": "constant",
+"parameters": {
+&"value": 0.5
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 34,
+"kind": "operator",
+"parameters": {
+&"operator": "*"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 35,
+"kind": "call_function",
+"parameters": {
+&"function": "sustain",
+&"pins": 3
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 36,
+"kind": "get",
+"parameters": {
+&"name": "screens"
+},
+"position": Vector2(2400, 1190)
+}, {
+"id": 37,
+"kind": "constant",
+"parameters": {
+&"value": "state"
+},
+"position": Vector2(2400, 1020)
+}, {
+"id": 38,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(2400, 850)
+}, {
+"id": 39,
+"kind": "constant",
+"parameters": {
+&"value": "dead"
+},
+"position": Vector2(2400, 680)
+}, {
+"id": 40,
+"kind": "constant",
+"parameters": {
+&"value": "end"
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 41,
+"kind": "make_array",
+"parameters": {
+&"pins": 2
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 42,
+"kind": "operator",
+"parameters": {
+&"operator": "in"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 43,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2400, 0)
+}, {
+"id": 44,
+"kind": "constant",
+"parameters": {
+&"value": ["radio", "static", "faucet", "flies", "knocking", "breathing"]
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 45,
+"kind": "each",
+"parameters": {},
+"position": Vector2(2700, 0)
+}, {
+"id": 46,
+"kind": "set_local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 47,
+"kind": "local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(3300, 1020)
+}, {
+"id": 48,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(3300, 850)
+}, {
+"id": 49,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 50,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 51,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 52,
+"kind": "compose",
+"parameters": {
+&"type": "Vector3",
+&"pins": 3
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 53,
+"kind": "call_function",
+"parameters": {
+&"function": "keep",
+&"pins": 3
+},
+"position": Vector2(3300, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 0, 3, 0], [3, 0, 4, 0], [5, 0, 7, 0], [6, 0, 7, 1], [7, 0, 9, 0], [8, 0, 9, 1], [9, 0, 10, 1], [4, 0, 10, 0], [11, 0, 12, 1], [10, 0, 12, 0], [13, 0, 15, 0], [14, 0, 15, 1], [15, 0, 17, 0], [16, 0, 17, 1], [17, 0, 18, 1], [10, 1, 18, 0], [19, 0, 20, 1], [18, 0, 20, 0], [22, 0, 24, 0], [23, 0, 24, 1], [24, 0, 26, 0], [25, 0, 26, 1], [27, 0, 29, 0], [28, 0, 29, 1], [26, 0, 31, 0], [29, 0, 31, 1], [30, 0, 31, 2], [32, 0, 34, 0], [33, 0, 34, 1], [21, 0, 35, 2], [31, 0, 35, 3], [34, 0, 35, 4], [4, 1, 35, 0], [36, 0, 38, 0], [37, 0, 38, 1], [39, 0, 41, 0], [40, 0, 41, 1], [38, 0, 42, 0], [41, 0, 42, 1], [42, 0, 43, 1], [35, 0, 43, 0], [44, 0, 45, 1], [43, 0, 45, 0], [45, 2, 46, 1], [45, 0, 46, 0], [49, 0, 52, 0], [50, 0, 52, 1], [51, 0, 52, 2], [47, 0, 53, 2], [48, 0, 53, 3], [52, 0, 53, 4], [46, 0, 53, 0]]
+}]
+variables = [{
+"default": null,
+"exported": false,
+"name": "night",
+"type": 24
+}, {
+"default": null,
+"exported": false,
+"name": "beast",
+"type": 24
+}, {
+"default": null,
+"exported": false,
+"name": "screens",
+"type": 24
+}]
+base_type = &"Entity"

@@ -1,0 +1,3292 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+functions = [{
+"frames": [],
+"name": "_start",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "../Game"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "constant",
+"parameters": {
+&"value": "game"
+},
+"position": Vector2(0, 1020)
+}, {
+"id": 4,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(300, 170)
+}, {
+"id": 5,
+"kind": "set",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": "../Audio"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": "audio"
+},
+"position": Vector2(0, 850)
+}, {
+"id": 8,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(600, 170)
+}, {
+"id": 9,
+"kind": "set",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": "../Hotel/Room"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": "Entity3D"
+},
+"position": Vector2(0, 680)
+}, {
+"id": 12,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(900, 170)
+}, {
+"id": 13,
+"kind": "set",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": "../Player/Camera/Use"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "Interactor3D"
+},
+"position": Vector2(0, 510)
+}, {
+"id": 16,
+"kind": "entity_at_path",
+"parameters": {},
+"position": Vector2(1200, 170)
+}, {
+"id": 17,
+"kind": "constant",
+"parameters": {
+&"value": "interacted"
+},
+"position": Vector2(0, 340)
+}, {
+"id": 18,
+"kind": "constant",
+"parameters": {
+&"value": "used"
+},
+"position": Vector2(0, 170)
+}, {
+"id": 19,
+"kind": "connect",
+"parameters": {
+&"signal": "interacted",
+&"method": "used"
+},
+"position": Vector2(1200, 0)
+}],
+"wires": [[2, 0, 4, 0], [4, 0, 5, 1], [1, 0, 5, 0], [6, 0, 8, 0], [8, 0, 9, 1], [5, 0, 9, 0], [10, 0, 12, 0], [12, 0, 13, 1], [9, 0, 13, 0], [14, 0, 16, 0], [16, 0, 19, 1], [13, 0, 19, 0]]
+}, {
+"frames": [],
+"name": "used",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "verb"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 6,
+"kind": "local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(900, 1020)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": "hall"
+},
+"position": Vector2(900, 850)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(900, 680)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "locked"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(900, 340)
+}, {
+"id": 11,
+"kind": "select",
+"parameters": {},
+"position": Vector2(900, 170)
+}, {
+"id": 12,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 13,
+"kind": "return",
+"parameters": {
+&"value": null
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 14,
+"kind": "local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "door"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 16,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 17,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 18,
+"kind": "call_function",
+"parameters": {
+&"function": "room_door",
+&"pins": 1
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 19,
+"kind": "local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 20,
+"kind": "constant",
+"parameters": {
+&"value": "hall"
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": "swing"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 22,
+"kind": "make_array",
+"parameters": {
+&"pins": 2
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 23,
+"kind": "operator",
+"parameters": {
+&"operator": "in"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 24,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2100, 0)
+}, {
+"id": 25,
+"kind": "call_function",
+"parameters": {
+&"function": "flipped",
+&"pins": 1
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 26,
+"kind": "call_function",
+"parameters": {
+&"function": "swing",
+&"pins": 2
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 27,
+"kind": "local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": "curtain"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 29,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 30,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3000, 0)
+}, {
+"id": 31,
+"kind": "call_function",
+"parameters": {
+&"function": "flipped",
+&"pins": 1
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 32,
+"kind": "call_function",
+"parameters": {
+&"function": "curtain",
+&"pins": 2
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 33,
+"kind": "local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(3900, 510)
+}, {
+"id": 34,
+"kind": "constant",
+"parameters": {
+&"value": "switch"
+},
+"position": Vector2(3900, 340)
+}, {
+"id": 35,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 36,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3900, 0)
+}, {
+"id": 37,
+"kind": "call_function",
+"parameters": {
+&"function": "switch",
+&"pins": 1
+},
+"position": Vector2(4200, 0)
+}, {
+"id": 38,
+"kind": "local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(4500, 510)
+}, {
+"id": 39,
+"kind": "constant",
+"parameters": {
+&"value": "radio"
+},
+"position": Vector2(4500, 340)
+}, {
+"id": 40,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(4500, 170)
+}, {
+"id": 41,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(4500, 0)
+}, {
+"id": 42,
+"kind": "call_function",
+"parameters": {
+&"function": "flipped",
+&"pins": 1
+},
+"position": Vector2(4800, 0)
+}, {
+"id": 43,
+"kind": "call_function",
+"parameters": {
+&"function": "radio",
+&"pins": 2
+},
+"position": Vector2(5100, 0)
+}, {
+"id": 44,
+"kind": "local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(5400, 510)
+}, {
+"id": 45,
+"kind": "constant",
+"parameters": {
+&"value": "tv"
+},
+"position": Vector2(5400, 340)
+}, {
+"id": 46,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(5400, 170)
+}, {
+"id": 47,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(5400, 0)
+}, {
+"id": 48,
+"kind": "call_function",
+"parameters": {
+&"function": "flipped",
+&"pins": 1
+},
+"position": Vector2(5700, 0)
+}, {
+"id": 49,
+"kind": "call_function",
+"parameters": {
+&"function": "tv",
+&"pins": 2
+},
+"position": Vector2(6000, 0)
+}, {
+"id": 50,
+"kind": "local",
+"parameters": {
+&"name": "verb"
+},
+"position": Vector2(6300, 510)
+}, {
+"id": 51,
+"kind": "constant",
+"parameters": {
+&"value": "exit"
+},
+"position": Vector2(6300, 340)
+}, {
+"id": 52,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(6300, 170)
+}, {
+"id": 53,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(6300, 0)
+}, {
+"id": 54,
+"kind": "get",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(6600, 170)
+}, {
+"id": 55,
+"kind": "call_function",
+"parameters": {
+&"function": "leave"
+},
+"position": Vector2(6600, 0)
+}],
+"wires": [[1, 1, 3, 0], [2, 0, 3, 1], [3, 0, 4, 1], [1, 0, 4, 0], [4, 0, 5, 0], [6, 0, 8, 0], [7, 0, 8, 1], [8, 0, 11, 0], [9, 0, 11, 1], [10, 0, 11, 2], [11, 0, 12, 1], [5, 0, 12, 0], [12, 0, 13, 0], [14, 0, 16, 0], [15, 0, 16, 1], [16, 0, 17, 1], [5, 1, 17, 0], [1, 1, 18, 2], [17, 0, 18, 0], [20, 0, 22, 0], [21, 0, 22, 1], [19, 0, 23, 0], [22, 0, 23, 1], [23, 0, 24, 1], [17, 1, 24, 0], [1, 1, 25, 2], [24, 0, 25, 0], [1, 1, 26, 2], [25, 1, 26, 3], [25, 0, 26, 0], [27, 0, 29, 0], [28, 0, 29, 1], [29, 0, 30, 1], [24, 1, 30, 0], [1, 1, 31, 2], [30, 0, 31, 0], [1, 1, 32, 2], [31, 1, 32, 3], [31, 0, 32, 0], [33, 0, 35, 0], [34, 0, 35, 1], [35, 0, 36, 1], [30, 1, 36, 0], [1, 1, 37, 2], [36, 0, 37, 0], [38, 0, 40, 0], [39, 0, 40, 1], [40, 0, 41, 1], [36, 1, 41, 0], [1, 1, 42, 2], [41, 0, 42, 0], [1, 1, 43, 2], [42, 1, 43, 3], [42, 0, 43, 0], [44, 0, 46, 0], [45, 0, 46, 1], [46, 0, 47, 1], [41, 1, 47, 0], [1, 1, 48, 2], [47, 0, 48, 0], [1, 1, 49, 2], [48, 1, 49, 3], [48, 0, 49, 0], [50, 0, 52, 0], [51, 0, 52, 1], [52, 0, 53, 1], [47, 1, 53, 0], [54, 0, 55, 1], [53, 0, 55, 0]]
+}, {
+"frames": [],
+"name": "closed",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 4,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(600, 340)
+}, {
+"id": 5,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(900, 170)
+}, {
+"id": 8,
+"kind": "return",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(1200, 850)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 11,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 12,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 13,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 14,
+"kind": "return",
+"parameters": {},
+"position": Vector2(1200, 0)
+}],
+"wires": [[1, 0, 2, 0], [3, 0, 5, 0], [4, 0, 5, 1], [5, 0, 6, 1], [2, 0, 6, 0], [7, 0, 8, 1], [6, 0, 8, 0], [9, 0, 11, 0], [10, 0, 11, 1], [11, 0, 13, 0], [12, 0, 13, 1], [13, 0, 14, 1], [2, 1, 14, 0]]
+}, {
+"frames": [],
+"name": "forget",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "set",
+"parameters": {
+&"name": "hush"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(900, 340)
+}, {
+"id": 7,
+"kind": "operator",
+"parameters": {
+&"operator": "!="
+},
+"position": Vector2(900, 170)
+}, {
+"id": 8,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 9,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 11,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 12,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1200, 0)
+}, {
+"id": 13,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 15,
+"kind": "call_function",
+"parameters": {
+&"function": "swing",
+&"pins": 2
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 17,
+"kind": "set",
+"parameters": {
+&"name": "hush"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 18,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 19,
+"kind": "set",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 20,
+"kind": "constant",
+"parameters": {
+&"value": -1
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 21,
+"kind": "set",
+"parameters": {
+&"name": "dead"
+},
+"position": Vector2(2400, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 0, 3, 0], [3, 0, 4, 0], [5, 0, 7, 0], [6, 0, 7, 1], [7, 0, 8, 1], [4, 0, 8, 0], [9, 0, 11, 0], [10, 0, 11, 1], [11, 0, 12, 1], [8, 0, 12, 0], [13, 0, 15, 2], [14, 0, 15, 3], [12, 0, 15, 0], [16, 0, 17, 1], [4, 1, 17, 0], [18, 0, 19, 1], [17, 0, 19, 0], [20, 0, 21, 1], [19, 0, 21, 0]]
+}, {
+"frames": [],
+"name": "flipped",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "was"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "local",
+"parameters": {
+&"name": "was"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(600, 340)
+}, {
+"id": 7,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(600, 170)
+}, {
+"id": 8,
+"kind": "return",
+"parameters": {},
+"position": Vector2(600, 0)
+}],
+"wires": [[1, 1, 3, 0], [2, 0, 3, 1], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 7, 0], [6, 0, 7, 1], [7, 0, 8, 1], [4, 0, 8, 0]]
+}, {
+"frames": [],
+"name": "reset",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "set",
+"parameters": {
+&"name": "hush"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(600, 1020)
+}, {
+"id": 5,
+"kind": "constant",
+"parameters": {
+&"value": "*"
+},
+"position": Vector2(600, 850)
+}, {
+"id": 6,
+"kind": "constant",
+"parameters": {
+&"value": "Interactable3D"
+},
+"position": Vector2(600, 680)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(600, 510)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(600, 340)
+}, {
+"id": 9,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "find_children"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 10,
+"kind": "each",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 11,
+"kind": "set_local",
+"parameters": {
+&"name": "found"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 12,
+"kind": "local",
+"parameters": {
+&"name": "found"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 13,
+"kind": "set_local",
+"parameters": {
+&"name": "thing"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 14,
+"kind": "local",
+"parameters": {
+&"name": "thing"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 17,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 18,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 19,
+"kind": "local",
+"parameters": {
+&"name": "thing"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 20,
+"kind": "call_function",
+"parameters": {
+&"function": "used",
+&"pins": 1
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": "Light"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 22,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 23,
+"kind": "call_function",
+"parameters": {
+&"function": "lamp",
+&"pins": 2
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 24,
+"kind": "constant",
+"parameters": {
+&"value": "BathLight"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 25,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 26,
+"kind": "call_function",
+"parameters": {
+&"function": "lamp",
+&"pins": 2
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 27,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 28,
+"kind": "set",
+"parameters": {
+&"name": "hush"
+},
+"position": Vector2(2700, 0)
+}],
+"wires": [[2, 0, 3, 1], [1, 0, 3, 0], [4, 0, 9, 0], [5, 0, 9, 1], [6, 0, 9, 2], [7, 0, 9, 3], [8, 0, 9, 4], [9, 0, 10, 1], [3, 0, 10, 0], [10, 2, 11, 1], [10, 0, 11, 0], [12, 0, 13, 1], [11, 0, 13, 0], [14, 0, 17, 0], [15, 0, 17, 1], [16, 0, 17, 2], [17, 0, 18, 1], [13, 0, 18, 0], [19, 0, 20, 2], [18, 0, 20, 0], [21, 0, 23, 2], [22, 0, 23, 3], [10, 1, 23, 0], [24, 0, 26, 2], [25, 0, 26, 3], [23, 0, 26, 0], [27, 0, 28, 1], [26, 0, 28, 0]]
+}, {
+"frames": [],
+"name": "room_door",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "call_function",
+"parameters": {
+&"function": "flipped",
+&"pins": 1
+},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "set_local",
+"parameters": {
+&"name": "on"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 4,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 5,
+"kind": "local",
+"parameters": {
+&"name": "on"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 6,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1200, 0)
+}, {
+"id": 7,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 8,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(1800, 1190)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": null
+},
+"position": Vector2(1800, 1020)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": "!="
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 11,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 12,
+"kind": "operator",
+"parameters": {
+&"operator": "!="
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 13,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 14,
+"kind": "select",
+"parameters": {},
+"position": Vector2(1800, 170)
+}, {
+"id": 15,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1800, 0)
+}, {
+"id": 16,
+"kind": "get",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 17,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 18,
+"kind": "call_function",
+"parameters": {
+&"function": "swing",
+&"pins": 2
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 19,
+"kind": "set",
+"parameters": {
+&"name": "last"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 20,
+"kind": "get",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": "room"
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 22,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(2700, 170)
+}, {
+"id": 23,
+"kind": "call_function",
+"parameters": {
+&"function": "enter",
+&"pins": 1
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 24,
+"kind": "local",
+"parameters": {
+&"name": "on"
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 25,
+"kind": "call_function",
+"parameters": {
+&"function": "swing",
+&"pins": 2
+},
+"position": Vector2(3000, 0)
+}],
+"wires": [[1, 1, 2, 2], [1, 0, 2, 0], [2, 1, 3, 1], [2, 0, 3, 0], [3, 0, 4, 0], [5, 0, 6, 1], [4, 0, 6, 0], [6, 0, 7, 0], [8, 0, 10, 0], [9, 0, 10, 1], [11, 0, 12, 0], [1, 1, 12, 1], [10, 0, 14, 0], [12, 0, 14, 1], [13, 0, 14, 2], [14, 0, 15, 1], [7, 0, 15, 0], [16, 0, 18, 2], [17, 0, 18, 3], [15, 0, 18, 0], [1, 1, 19, 1], [7, 1, 19, 0], [1, 1, 22, 0], [21, 0, 22, 1], [20, 0, 23, 1], [22, 0, 23, 2], [19, 0, 23, 0], [1, 1, 25, 2], [24, 0, 25, 3], [4, 1, 25, 0]]
+}, {
+"frames": [],
+"name": "swing",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}, {
+&"name": "on",
+&"type": 1
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "was"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 6,
+"kind": "local",
+"parameters": {
+&"name": "was"
+},
+"position": Vector2(900, 1190)
+}, {
+"id": 7,
+"kind": "operator",
+"parameters": {
+&"operator": "!="
+},
+"position": Vector2(900, 1020)
+}, {
+"id": 8,
+"kind": "get",
+"parameters": {
+&"name": "hush"
+},
+"position": Vector2(900, 850)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(900, 680)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(900, 510)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(900, 340)
+}, {
+"id": 12,
+"kind": "select",
+"parameters": {},
+"position": Vector2(900, 170)
+}, {
+"id": 13,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 14,
+"kind": "call_function",
+"parameters": {
+&"function": "creak",
+&"pins": 2
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 16,
+"kind": "call_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "set_meta"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 17,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_parent"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 18,
+"kind": "set_local",
+"parameters": {
+&"name": "pivot"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 19,
+"kind": "constant",
+"parameters": {
+&"value": 1.5708
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 20,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 21,
+"kind": "select",
+"parameters": {},
+"position": Vector2(2100, 170)
+}, {
+"id": 22,
+"kind": "set_local",
+"parameters": {
+&"name": "yaw"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 23,
+"kind": "local",
+"parameters": {
+&"name": "pivot"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 24,
+"kind": "call_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "create_tween"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 25,
+"kind": "set_local",
+"parameters": {
+&"name": "tween"
+},
+"position": Vector2(2700, 0)
+}, {
+"id": 26,
+"kind": "local",
+"parameters": {
+&"name": "tween"
+},
+"position": Vector2(3000, 850)
+}, {
+"id": 27,
+"kind": "local",
+"parameters": {
+&"name": "pivot"
+},
+"position": Vector2(3000, 680)
+}, {
+"id": 28,
+"kind": "constant",
+"parameters": {
+&"value": "rotation:y"
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 29,
+"kind": "local",
+"parameters": {
+&"name": "yaw"
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 30,
+"kind": "constant",
+"parameters": {
+&"value": 0.6
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 31,
+"kind": "call_method",
+"parameters": {
+&"class": "Tween",
+&"method": "tween_property"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 32,
+"kind": "constant",
+"parameters": {
+&"value": "bath"
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 33,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "has_meta"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 34,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 35,
+"kind": "select",
+"parameters": {},
+"position": Vector2(3300, 170)
+}, {
+"id": 36,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3300, 0)
+}, {
+"id": 37,
+"kind": "get",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 38,
+"kind": "call_function",
+"parameters": {
+&"function": "bath_opened"
+},
+"position": Vector2(3600, 0)
+}],
+"wires": [[1, 1, 3, 0], [2, 0, 3, 1], [3, 0, 4, 1], [1, 0, 4, 0], [4, 0, 5, 0], [6, 0, 7, 0], [1, 2, 7, 1], [8, 0, 10, 0], [9, 0, 10, 1], [7, 0, 12, 0], [10, 0, 12, 1], [11, 0, 12, 2], [12, 0, 13, 1], [5, 0, 13, 0], [1, 1, 14, 2], [1, 2, 14, 3], [13, 0, 14, 0], [1, 1, 16, 1], [15, 0, 16, 2], [1, 2, 16, 3], [5, 1, 16, 0], [1, 1, 17, 0], [17, 0, 18, 1], [16, 0, 18, 0], [1, 2, 21, 0], [19, 0, 21, 1], [20, 0, 21, 2], [21, 0, 22, 1], [18, 0, 22, 0], [23, 0, 24, 1], [22, 0, 24, 0], [24, 1, 25, 1], [24, 0, 25, 0], [26, 0, 31, 1], [27, 0, 31, 2], [28, 0, 31, 3], [29, 0, 31, 4], [30, 0, 31, 5], [25, 0, 31, 0], [1, 1, 33, 0], [32, 0, 33, 1], [1, 2, 35, 0], [33, 0, 35, 1], [34, 0, 35, 2], [35, 0, 36, 1], [31, 0, 36, 0], [37, 0, 38, 1], [36, 0, 38, 0]]
+}, {
+"frames": [],
+"name": "creak",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}, {
+&"name": "on",
+&"type": 1
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "verb"
+},
+"position": Vector2(300, 680)
+}, {
+"id": 3,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(300, 510)
+}, {
+"id": 4,
+"kind": "constant",
+"parameters": {
+&"value": "swing"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 5,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(300, 170)
+}, {
+"id": 6,
+"kind": "set_local",
+"parameters": {
+&"name": "closet"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 7,
+"kind": "local",
+"parameters": {
+&"name": "closet"
+},
+"position": Vector2(600, 680)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": "closet"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": "door"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 10,
+"kind": "select",
+"parameters": {},
+"position": Vector2(600, 170)
+}, {
+"id": 11,
+"kind": "set_local",
+"parameters": {
+&"name": "kind"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 12,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 13,
+"kind": "get",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(1200, 850)
+}, {
+"id": 14,
+"kind": "local",
+"parameters": {
+&"name": "kind"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "_open"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 16,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 17,
+"kind": "get_property",
+"parameters": {
+&"class": "Interactable3D",
+&"property": "global_position"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 18,
+"kind": "call_function",
+"parameters": {
+&"function": "at",
+&"pins": 2
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 19,
+"kind": "constant",
+"parameters": {
+&"value": 0.6
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 20,
+"kind": "wait",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 21,
+"kind": "get",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 22,
+"kind": "local",
+"parameters": {
+&"name": "kind"
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 23,
+"kind": "constant",
+"parameters": {
+&"value": "_close"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 24,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 25,
+"kind": "get_property",
+"parameters": {
+&"class": "Interactable3D",
+&"property": "global_position"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 26,
+"kind": "call_function",
+"parameters": {
+&"function": "at",
+&"pins": 2
+},
+"position": Vector2(1800, 0)
+}],
+"wires": [[1, 1, 3, 0], [2, 0, 3, 1], [3, 0, 5, 0], [4, 0, 5, 1], [5, 0, 6, 1], [1, 0, 6, 0], [7, 0, 10, 0], [8, 0, 10, 1], [9, 0, 10, 2], [10, 0, 11, 1], [6, 0, 11, 0], [1, 2, 12, 1], [11, 0, 12, 0], [14, 0, 16, 0], [15, 0, 16, 1], [1, 1, 17, 0], [13, 0, 18, 1], [16, 0, 18, 2], [17, 0, 18, 3], [12, 0, 18, 0], [19, 0, 20, 1], [12, 1, 20, 0], [22, 0, 24, 0], [23, 0, 24, 1], [1, 1, 25, 0], [21, 0, 26, 1], [24, 0, 26, 2], [25, 0, 26, 3], [20, 0, 26, 0]]
+}, {
+"frames": [],
+"name": "curtain",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}, {
+&"name": "on",
+&"type": 1
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "get",
+"parameters": {
+&"name": "hush"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 4,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(600, 340)
+}, {
+"id": 5,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "get",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 8,
+"kind": "constant",
+"parameters": {
+&"value": "curtain"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 9,
+"kind": "get_property",
+"parameters": {
+&"class": "Interactable3D",
+&"property": "global_position"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 10,
+"kind": "call_function",
+"parameters": {
+&"function": "at",
+&"pins": 2
+},
+"position": Vector2(900, 0)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 12,
+"kind": "call_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "set_meta"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 13,
+"kind": "constant",
+"parameters": {
+&"value": "halves"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 14,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 15,
+"kind": "set_local",
+"parameters": {
+&"name": "halves"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": "Left"
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 17,
+"kind": "constant",
+"parameters": {
+&"value": "Right"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 18,
+"kind": "make_array",
+"parameters": {
+&"pins": 2
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 19,
+"kind": "each",
+"parameters": {},
+"position": Vector2(1800, 0)
+}, {
+"id": 20,
+"kind": "set_local",
+"parameters": {
+&"name": "side"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 21,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(2400, 1530)
+}, {
+"id": 22,
+"kind": "local",
+"parameters": {
+&"name": "halves"
+},
+"position": Vector2(2400, 1360)
+}, {
+"id": 23,
+"kind": "constant",
+"parameters": {
+&"value": "/"
+},
+"position": Vector2(2400, 1190)
+}, {
+"id": 24,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(2400, 1020)
+}, {
+"id": 25,
+"kind": "local",
+"parameters": {
+&"name": "side"
+},
+"position": Vector2(2400, 850)
+}, {
+"id": 26,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(2400, 680)
+}, {
+"id": 27,
+"kind": "constant",
+"parameters": {
+&"value": "/AnimationPlayer"
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 28,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 29,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_entity"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 30,
+"kind": "set_local",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 31,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2700, 0)
+}, {
+"id": 32,
+"kind": "local",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(3000, 680)
+}, {
+"id": 33,
+"kind": "constant",
+"parameters": {
+&"value": "KeyAction"
+},
+"position": Vector2(3000, 510)
+}, {
+"id": 34,
+"kind": "constant",
+"parameters": {
+&"value": 1.0
+},
+"position": Vector2(3000, 340)
+}, {
+"id": 35,
+"kind": "constant",
+"parameters": {
+&"value": 2.08
+},
+"position": Vector2(3000, 170)
+}, {
+"id": 36,
+"kind": "call_method",
+"parameters": {
+&"class": "AnimationPlayer",
+&"method": "play_section"
+},
+"position": Vector2(3000, 0)
+}, {
+"id": 37,
+"kind": "local",
+"parameters": {
+&"name": "clip"
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 38,
+"kind": "constant",
+"parameters": {
+&"value": "KeyAction"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 39,
+"kind": "constant",
+"parameters": {
+&"value": 1.0
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 40,
+"kind": "constant",
+"parameters": {
+&"value": 2.08
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 41,
+"kind": "call_method",
+"parameters": {
+&"class": "AnimationPlayer",
+&"method": "play_section_backwards"
+},
+"position": Vector2(3300, 0)
+}, {
+"id": 42,
+"kind": "constant",
+"parameters": {
+&"value": "Shape"
+},
+"position": Vector2(3600, 340)
+}, {
+"id": 43,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_entity"
+},
+"position": Vector2(3600, 170)
+}, {
+"id": 44,
+"kind": "set_local",
+"parameters": {
+&"name": "middle"
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 45,
+"kind": "local",
+"parameters": {
+&"name": "middle"
+},
+"position": Vector2(3900, 170)
+}, {
+"id": 46,
+"kind": "set_property",
+"parameters": {
+&"class": "CollisionShape3D",
+&"property": "disabled"
+},
+"position": Vector2(3900, 0)
+}],
+"wires": [[1, 0, 2, 0], [3, 0, 5, 0], [4, 0, 5, 1], [5, 0, 6, 1], [2, 0, 6, 0], [1, 1, 9, 0], [7, 0, 10, 1], [8, 0, 10, 2], [9, 0, 10, 3], [6, 0, 10, 0], [1, 1, 12, 1], [11, 0, 12, 2], [1, 2, 12, 3], [2, 1, 12, 0], [1, 1, 14, 0], [13, 0, 14, 1], [14, 0, 15, 1], [12, 0, 15, 0], [16, 0, 18, 0], [17, 0, 18, 1], [18, 0, 19, 1], [15, 0, 19, 0], [19, 2, 20, 1], [19, 0, 20, 0], [22, 0, 24, 0], [23, 0, 24, 1], [24, 0, 26, 0], [25, 0, 26, 1], [26, 0, 28, 0], [27, 0, 28, 1], [21, 0, 29, 0], [28, 0, 29, 1], [29, 0, 30, 1], [20, 0, 30, 0], [1, 2, 31, 1], [30, 0, 31, 0], [32, 0, 36, 1], [33, 0, 36, 2], [34, 0, 36, 3], [35, 0, 36, 4], [31, 0, 36, 0], [37, 0, 41, 1], [38, 0, 41, 2], [39, 0, 41, 3], [40, 0, 41, 4], [31, 1, 41, 0], [1, 1, 43, 0], [42, 0, 43, 1], [43, 0, 44, 1], [19, 1, 44, 0], [45, 0, 46, 1], [1, 2, 46, 2], [44, 0, 46, 0]]
+}, {
+"frames": [],
+"name": "switch",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "light"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "query_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "get_meta"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 6,
+"kind": "local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 7,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_entity"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 8,
+"kind": "set_local",
+"parameters": {
+&"name": "bulb"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 9,
+"kind": "local",
+"parameters": {
+&"name": "bulb"
+},
+"position": Vector2(900, 680)
+}, {
+"id": 10,
+"kind": "get_property",
+"parameters": {
+&"class": "OmniLight3D",
+&"property": "visible"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(900, 340)
+}, {
+"id": 12,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(900, 170)
+}, {
+"id": 13,
+"kind": "set_local",
+"parameters": {
+&"name": "on"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 14,
+"kind": "get",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(1200, 1020)
+}, {
+"id": 15,
+"kind": "local",
+"parameters": {
+&"name": "on"
+},
+"position": Vector2(1200, 850)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": "switch_on"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 17,
+"kind": "constant",
+"parameters": {
+&"value": "switch_off"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 18,
+"kind": "select",
+"parameters": {},
+"position": Vector2(1200, 340)
+}, {
+"id": 19,
+"kind": "get_property",
+"parameters": {
+&"class": "Interactable3D",
+&"property": "global_position"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 20,
+"kind": "call_function",
+"parameters": {
+&"function": "at",
+&"pins": 2
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 21,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 22,
+"kind": "local",
+"parameters": {
+&"name": "on"
+},
+"position": Vector2(1800, 1020)
+}, {
+"id": 23,
+"kind": "local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(1800, 850)
+}, {
+"id": 24,
+"kind": "constant",
+"parameters": {
+&"value": "BathLight"
+},
+"position": Vector2(1800, 680)
+}, {
+"id": 25,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(1800, 510)
+}, {
+"id": 26,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 27,
+"kind": "select",
+"parameters": {},
+"position": Vector2(1800, 170)
+}, {
+"id": 28,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(1800, 0)
+}, {
+"id": 29,
+"kind": "get",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 30,
+"kind": "constant",
+"parameters": {
+&"value": "neon"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 31,
+"kind": "get_property",
+"parameters": {
+&"class": "Interactable3D",
+&"property": "global_position"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 32,
+"kind": "call_function",
+"parameters": {
+&"function": "at",
+&"pins": 2
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 33,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(2400, 0)
+}, {
+"id": 34,
+"kind": "local",
+"parameters": {
+&"name": "on"
+},
+"position": Vector2(2700, 1020)
+}, {
+"id": 35,
+"kind": "local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(2700, 850)
+}, {
+"id": 36,
+"kind": "constant",
+"parameters": {
+&"value": "Light"
+},
+"position": Vector2(2700, 680)
+}, {
+"id": 37,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 38,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 39,
+"kind": "select",
+"parameters": {},
+"position": Vector2(2700, 170)
+}, {
+"id": 40,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(2700, 0)
+}, {
+"id": 41,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(3000, 0)
+}, {
+"id": 42,
+"kind": "get",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(3300, 850)
+}, {
+"id": 43,
+"kind": "constant",
+"parameters": {
+&"value": "here"
+},
+"position": Vector2(3300, 680)
+}, {
+"id": 44,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(3300, 510)
+}, {
+"id": 45,
+"kind": "get",
+"parameters": {
+&"name": "dead"
+},
+"position": Vector2(3300, 340)
+}, {
+"id": 46,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(3300, 170)
+}, {
+"id": 47,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(3300, 0)
+}, {
+"id": 48,
+"kind": "return",
+"parameters": {
+&"value": null
+},
+"position": Vector2(3600, 0)
+}, {
+"id": 49,
+"kind": "call_function",
+"parameters": {
+&"function": "burn"
+},
+"position": Vector2(3900, 0)
+}, {
+"id": 50,
+"kind": "local",
+"parameters": {
+&"name": "name"
+},
+"position": Vector2(4200, 340)
+}, {
+"id": 51,
+"kind": "local",
+"parameters": {
+&"name": "on"
+},
+"position": Vector2(4200, 170)
+}, {
+"id": 52,
+"kind": "call_function",
+"parameters": {
+&"function": "lamp",
+&"pins": 2
+},
+"position": Vector2(4200, 0)
+}],
+"wires": [[1, 1, 3, 0], [2, 0, 3, 1], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 7, 0], [6, 0, 7, 1], [7, 0, 8, 1], [4, 0, 8, 0], [9, 0, 10, 0], [10, 0, 12, 0], [11, 0, 12, 1], [12, 0, 13, 1], [8, 0, 13, 0], [15, 0, 18, 0], [16, 0, 18, 1], [17, 0, 18, 2], [1, 1, 19, 0], [14, 0, 20, 1], [18, 0, 20, 2], [19, 0, 20, 3], [13, 0, 20, 0], [20, 0, 21, 0], [23, 0, 25, 0], [24, 0, 25, 1], [22, 0, 27, 0], [25, 0, 27, 1], [26, 0, 27, 2], [27, 0, 28, 1], [21, 0, 28, 0], [1, 1, 31, 0], [29, 0, 32, 1], [30, 0, 32, 2], [31, 0, 32, 3], [28, 0, 32, 0], [21, 1, 33, 0], [35, 0, 37, 0], [36, 0, 37, 1], [34, 0, 39, 0], [37, 0, 39, 1], [38, 0, 39, 2], [39, 0, 40, 1], [33, 0, 40, 0], [40, 0, 41, 0], [42, 0, 44, 0], [43, 0, 44, 1], [44, 0, 46, 0], [45, 0, 46, 1], [46, 0, 47, 1], [41, 0, 47, 0], [47, 0, 48, 0], [41, 1, 49, 0], [50, 0, 52, 2], [51, 0, 52, 3], [33, 1, 52, 0]]
+}, {
+"frames": [],
+"name": "lamp",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "name",
+&"type": 4
+}, {
+&"name": "on",
+&"type": 1
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_entity"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "bulb"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "local",
+"parameters": {
+&"name": "bulb"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 6,
+"kind": "set_property",
+"parameters": {
+&"class": "OmniLight3D",
+&"property": "visible"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": "BathLight"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 8,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(900, 170)
+}, {
+"id": 9,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(900, 0)
+}, {
+"id": 10,
+"kind": "constant",
+"parameters": {
+&"value": "Bathroom/bathroom"
+},
+"position": Vector2(1200, 850)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": "power_r"
+},
+"position": Vector2(1200, 680)
+}, {
+"id": 12,
+"kind": "constant",
+"parameters": {
+&"value": 2.0
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 13,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 14,
+"kind": "select",
+"parameters": {},
+"position": Vector2(1200, 170)
+}, {
+"id": 15,
+"kind": "call_function",
+"parameters": {
+&"function": "power",
+&"pins": 3
+},
+"position": Vector2(1200, 0)
+}],
+"wires": [[2, 0, 3, 0], [1, 1, 3, 1], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 6, 1], [1, 2, 6, 2], [4, 0, 6, 0], [1, 1, 8, 0], [7, 0, 8, 1], [8, 0, 9, 1], [6, 0, 9, 0], [1, 2, 14, 0], [12, 0, 14, 1], [13, 0, 14, 2], [10, 0, 15, 2], [11, 0, 15, 3], [14, 0, 15, 4], [9, 0, 15, 0]]
+}, {
+"frames": [],
+"name": "burn",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "sequence",
+"parameters": {},
+"position": Vector2(300, 0)
+}, {
+"id": 3,
+"kind": "get",
+"parameters": {
+&"name": "dead"
+},
+"position": Vector2(600, 1700)
+}, {
+"id": 4,
+"kind": "constant",
+"parameters": {
+&"value": 0
+},
+"position": Vector2(600, 1530)
+}, {
+"id": 5,
+"kind": "operator",
+"parameters": {
+&"operator": ">="
+},
+"position": Vector2(600, 1360)
+}, {
+"id": 6,
+"kind": "get",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(600, 1190)
+}, {
+"id": 7,
+"kind": "constant",
+"parameters": {
+&"value": "done_count"
+},
+"position": Vector2(600, 1020)
+}, {
+"id": 8,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(600, 850)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": 3
+},
+"position": Vector2(600, 680)
+}, {
+"id": 10,
+"kind": "operator",
+"parameters": {
+&"operator": "<="
+},
+"position": Vector2(600, 510)
+}, {
+"id": 11,
+"kind": "constant",
+"parameters": {
+&"value": true
+},
+"position": Vector2(600, 340)
+}, {
+"id": 12,
+"kind": "select",
+"parameters": {},
+"position": Vector2(600, 170)
+}, {
+"id": 13,
+"kind": "branch",
+"parameters": {},
+"position": Vector2(600, 0)
+}, {
+"id": 14,
+"kind": "return",
+"parameters": {
+&"value": null
+},
+"position": Vector2(900, 0)
+}, {
+"id": 15,
+"kind": "get",
+"parameters": {
+&"name": "night"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": "here"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 17,
+"kind": "query_method",
+"parameters": {
+&"class": "Object",
+&"method": "get"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 18,
+"kind": "set",
+"parameters": {
+&"name": "dead"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 19,
+"kind": "constant",
+"parameters": {
+&"value": 0.5
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 20,
+"kind": "wait",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": "Light"
+},
+"position": Vector2(1800, 340)
+}, {
+"id": 22,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 23,
+"kind": "call_function",
+"parameters": {
+&"function": "lamp",
+&"pins": 2
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 24,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 25,
+"kind": "constant",
+"parameters": {
+&"value": "Light"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 26,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_entity"
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 27,
+"kind": "set_local",
+"parameters": {
+&"name": "bulb"
+},
+"position": Vector2(2100, 0)
+}, {
+"id": 28,
+"kind": "get",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(2400, 680)
+}, {
+"id": 29,
+"kind": "constant",
+"parameters": {
+&"value": "bulb"
+},
+"position": Vector2(2400, 510)
+}, {
+"id": 30,
+"kind": "local",
+"parameters": {
+&"name": "bulb"
+},
+"position": Vector2(2400, 340)
+}, {
+"id": 31,
+"kind": "get_property",
+"parameters": {
+&"class": "OmniLight3D",
+&"property": "global_position"
+},
+"position": Vector2(2400, 170)
+}, {
+"id": 32,
+"kind": "call_function",
+"parameters": {
+&"function": "at",
+&"pins": 2
+},
+"position": Vector2(2400, 0)
+}],
+"wires": [[1, 0, 2, 0], [3, 0, 5, 0], [4, 0, 5, 1], [6, 0, 8, 0], [7, 0, 8, 1], [8, 0, 10, 0], [9, 0, 10, 1], [5, 0, 12, 0], [11, 0, 12, 1], [10, 0, 12, 2], [12, 0, 13, 1], [2, 0, 13, 0], [13, 0, 14, 0], [15, 0, 17, 0], [16, 0, 17, 1], [17, 0, 18, 1], [2, 1, 18, 0], [19, 0, 20, 1], [18, 0, 20, 0], [21, 0, 23, 2], [22, 0, 23, 3], [20, 0, 23, 0], [24, 0, 26, 0], [25, 0, 26, 1], [26, 0, 27, 1], [23, 0, 27, 0], [30, 0, 31, 0], [28, 0, 32, 1], [29, 0, 32, 2], [31, 0, 32, 3], [27, 0, 32, 0]]
+}, {
+"frames": [],
+"name": "radio",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}, {
+&"name": "on",
+&"type": 1
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "call_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "set_meta"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "get",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 5,
+"kind": "constant",
+"parameters": {
+&"value": "radio"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 6,
+"kind": "get_property",
+"parameters": {
+&"class": "Interactable3D",
+&"property": "global_position"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 7,
+"kind": "call_function",
+"parameters": {
+&"function": "keep",
+&"pins": 3
+},
+"position": Vector2(600, 0)
+}, {
+"id": 8,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": "Props/RadioDial"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 10,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_entity"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 11,
+"kind": "set_local",
+"parameters": {
+&"name": "dial"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 12,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(1200, 510)
+}, {
+"id": 13,
+"kind": "constant",
+"parameters": {
+&"value": "Props/RadioLit"
+},
+"position": Vector2(1200, 340)
+}, {
+"id": 14,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_entity"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 15,
+"kind": "set_local",
+"parameters": {
+&"name": "lit"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": false
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 17,
+"kind": "operator",
+"parameters": {
+&"operator": "=="
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 18,
+"kind": "local",
+"parameters": {
+&"name": "dial"
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 19,
+"kind": "set_property",
+"parameters": {
+&"class": "MeshInstance3D",
+&"property": "visible"
+},
+"position": Vector2(1500, 0)
+}, {
+"id": 20,
+"kind": "local",
+"parameters": {
+&"name": "lit"
+},
+"position": Vector2(1800, 170)
+}, {
+"id": 21,
+"kind": "set_property",
+"parameters": {
+&"class": "MeshInstance3D",
+&"property": "visible"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 22,
+"kind": "constant",
+"parameters": {
+&"value": "bedroom"
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 23,
+"kind": "constant",
+"parameters": {
+&"value": "BedroomWood"
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 24,
+"kind": "constant",
+"parameters": {
+&"value": "BedroomFloor"
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 25,
+"kind": "constant",
+"parameters": {
+&"value": "BedRoomWalls"
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 26,
+"kind": "make_array",
+"parameters": {
+&"pins": 4
+},
+"position": Vector2(2100, 170)
+}, {
+"id": 27,
+"kind": "each",
+"parameters": {},
+"position": Vector2(2100, 0)
+}, {
+"id": 28,
+"kind": "set_local",
+"parameters": {
+&"name": "part"
+},
+"position": Vector2(2400, 0)
+}, {
+"id": 29,
+"kind": "constant",
+"parameters": {
+&"value": "Bedroom/"
+},
+"position": Vector2(2700, 1190)
+}, {
+"id": 30,
+"kind": "local",
+"parameters": {
+&"name": "part"
+},
+"position": Vector2(2700, 1020)
+}, {
+"id": 31,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(2700, 850)
+}, {
+"id": 32,
+"kind": "constant",
+"parameters": {
+&"value": "power_g"
+},
+"position": Vector2(2700, 680)
+}, {
+"id": 33,
+"kind": "constant",
+"parameters": {
+&"value": 0.1
+},
+"position": Vector2(2700, 510)
+}, {
+"id": 34,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2700, 340)
+}, {
+"id": 35,
+"kind": "select",
+"parameters": {},
+"position": Vector2(2700, 170)
+}, {
+"id": 36,
+"kind": "call_function",
+"parameters": {
+&"function": "power",
+&"pins": 3
+},
+"position": Vector2(2700, 0)
+}],
+"wires": [[1, 1, 3, 1], [2, 0, 3, 2], [1, 2, 3, 3], [1, 0, 3, 0], [1, 1, 6, 0], [4, 0, 7, 1], [5, 0, 7, 2], [1, 2, 7, 3], [6, 0, 7, 4], [3, 0, 7, 0], [8, 0, 10, 0], [9, 0, 10, 1], [10, 0, 11, 1], [7, 0, 11, 0], [12, 0, 14, 0], [13, 0, 14, 1], [14, 0, 15, 1], [11, 0, 15, 0], [1, 2, 17, 0], [16, 0, 17, 1], [18, 0, 19, 1], [17, 0, 19, 2], [15, 0, 19, 0], [20, 0, 21, 1], [1, 2, 21, 2], [19, 0, 21, 0], [22, 0, 26, 0], [23, 0, 26, 1], [24, 0, 26, 2], [25, 0, 26, 3], [26, 0, 27, 1], [21, 0, 27, 0], [27, 2, 28, 1], [27, 0, 28, 0], [29, 0, 31, 0], [30, 0, 31, 1], [1, 2, 35, 0], [33, 0, 35, 1], [34, 0, 35, 2], [31, 0, 36, 2], [32, 0, 36, 3], [35, 0, 36, 4], [28, 0, 36, 0]]
+}, {
+"frames": [],
+"name": "tv",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "thing",
+&"type": 24
+}, {
+&"name": "on",
+&"type": 1
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "constant",
+"parameters": {
+&"value": "open"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 3,
+"kind": "call_method",
+"parameters": {
+&"class": "Interactable3D",
+&"method": "set_meta"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 4,
+"kind": "get",
+"parameters": {
+&"name": "speakers"
+},
+"position": Vector2(600, 510)
+}, {
+"id": 5,
+"kind": "constant",
+"parameters": {
+&"value": "static"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 6,
+"kind": "get_property",
+"parameters": {
+&"class": "Interactable3D",
+&"property": "global_position"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 7,
+"kind": "call_function",
+"parameters": {
+&"function": "keep",
+&"pins": 3
+},
+"position": Vector2(600, 0)
+}, {
+"id": 8,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(900, 510)
+}, {
+"id": 9,
+"kind": "constant",
+"parameters": {
+&"value": "Props/Screen"
+},
+"position": Vector2(900, 340)
+}, {
+"id": 10,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_entity"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 11,
+"kind": "set_local",
+"parameters": {
+&"name": "screen"
+},
+"position": Vector2(900, 0)
+}, {
+"id": 12,
+"kind": "local",
+"parameters": {
+&"name": "screen"
+},
+"position": Vector2(1200, 170)
+}, {
+"id": 13,
+"kind": "set_property",
+"parameters": {
+&"class": "MeshInstance3D",
+&"property": "visible"
+},
+"position": Vector2(1200, 0)
+}, {
+"id": 14,
+"kind": "constant",
+"parameters": {
+&"value": "livingroom"
+},
+"position": Vector2(1500, 850)
+}, {
+"id": 15,
+"kind": "constant",
+"parameters": {
+&"value": "LivingroomWood"
+},
+"position": Vector2(1500, 680)
+}, {
+"id": 16,
+"kind": "constant",
+"parameters": {
+&"value": "LivingroomFloor"
+},
+"position": Vector2(1500, 510)
+}, {
+"id": 17,
+"kind": "constant",
+"parameters": {
+&"value": "LivingroomWalls"
+},
+"position": Vector2(1500, 340)
+}, {
+"id": 18,
+"kind": "make_array",
+"parameters": {
+&"pins": 4
+},
+"position": Vector2(1500, 170)
+}, {
+"id": 19,
+"kind": "each",
+"parameters": {},
+"position": Vector2(1500, 0)
+}, {
+"id": 20,
+"kind": "set_local",
+"parameters": {
+&"name": "part"
+},
+"position": Vector2(1800, 0)
+}, {
+"id": 21,
+"kind": "constant",
+"parameters": {
+&"value": "Livingroom/"
+},
+"position": Vector2(2100, 1190)
+}, {
+"id": 22,
+"kind": "local",
+"parameters": {
+&"name": "part"
+},
+"position": Vector2(2100, 1020)
+}, {
+"id": 23,
+"kind": "operator",
+"parameters": {
+&"operator": "+"
+},
+"position": Vector2(2100, 850)
+}, {
+"id": 24,
+"kind": "constant",
+"parameters": {
+&"value": "power_g"
+},
+"position": Vector2(2100, 680)
+}, {
+"id": 25,
+"kind": "constant",
+"parameters": {
+&"value": 0.2
+},
+"position": Vector2(2100, 510)
+}, {
+"id": 26,
+"kind": "constant",
+"parameters": {
+&"value": 0.0
+},
+"position": Vector2(2100, 340)
+}, {
+"id": 27,
+"kind": "select",
+"parameters": {},
+"position": Vector2(2100, 170)
+}, {
+"id": 28,
+"kind": "call_function",
+"parameters": {
+&"function": "power",
+&"pins": 3
+},
+"position": Vector2(2100, 0)
+}],
+"wires": [[1, 1, 3, 1], [2, 0, 3, 2], [1, 2, 3, 3], [1, 0, 3, 0], [1, 1, 6, 0], [4, 0, 7, 1], [5, 0, 7, 2], [1, 2, 7, 3], [6, 0, 7, 4], [3, 0, 7, 0], [8, 0, 10, 0], [9, 0, 10, 1], [10, 0, 11, 1], [7, 0, 11, 0], [12, 0, 13, 1], [1, 2, 13, 2], [11, 0, 13, 0], [14, 0, 18, 0], [15, 0, 18, 1], [16, 0, 18, 2], [17, 0, 18, 3], [18, 0, 19, 1], [13, 0, 19, 0], [19, 2, 20, 1], [19, 0, 20, 0], [21, 0, 23, 0], [22, 0, 23, 1], [1, 2, 27, 0], [25, 0, 27, 1], [26, 0, 27, 2], [23, 0, 28, 2], [24, 0, 28, 3], [27, 0, 28, 4], [20, 0, 28, 0]]
+}, {
+"frames": [],
+"name": "power",
+"steps": [{
+"id": 1,
+"kind": "entry",
+"parameters": {
+&"arguments": [{
+&"name": "path",
+&"type": 4
+}, {
+&"name": "channel",
+&"type": 4
+}, {
+&"name": "value",
+&"type": 3
+}]
+},
+"position": Vector2(0, 0)
+}, {
+"id": 2,
+"kind": "get",
+"parameters": {
+&"name": "room"
+},
+"position": Vector2(300, 340)
+}, {
+"id": 3,
+"kind": "query_method",
+"parameters": {
+&"class": "Entity3D",
+&"method": "get_entity"
+},
+"position": Vector2(300, 170)
+}, {
+"id": 4,
+"kind": "set_local",
+"parameters": {
+&"name": "mesh"
+},
+"position": Vector2(300, 0)
+}, {
+"id": 5,
+"kind": "local",
+"parameters": {
+&"name": "mesh"
+},
+"position": Vector2(600, 340)
+}, {
+"id": 6,
+"kind": "get_property",
+"parameters": {
+&"class": "MeshInstance3D",
+&"property": "material_override"
+},
+"position": Vector2(600, 170)
+}, {
+"id": 7,
+"kind": "set_local",
+"parameters": {
+&"name": "skin"
+},
+"position": Vector2(600, 0)
+}, {
+"id": 8,
+"kind": "local",
+"parameters": {
+&"name": "skin"
+},
+"position": Vector2(900, 170)
+}, {
+"id": 9,
+"kind": "call_method",
+"parameters": {
+&"class": "ShaderMaterial",
+&"method": "set_shader_parameter"
+},
+"position": Vector2(900, 0)
+}],
+"wires": [[2, 0, 3, 0], [1, 1, 3, 1], [3, 0, 4, 1], [1, 0, 4, 0], [5, 0, 6, 0], [6, 0, 7, 1], [4, 0, 7, 0], [8, 0, 9, 1], [1, 2, 9, 2], [1, 3, 9, 3], [7, 0, 9, 0]]
+}]
+variables = [{
+"default": null,
+"exported": false,
+"name": "night",
+"type": 24
+}, {
+"default": null,
+"exported": false,
+"name": "room",
+"type": 24
+}, {
+"default": null,
+"exported": false,
+"name": "last",
+"type": 24
+}, {
+"default": -1,
+"exported": false,
+"name": "dead",
+"type": 2
+}, {
+"default": false,
+"exported": false,
+"name": "locked",
+"type": 1
+}, {
+"default": false,
+"exported": false,
+"name": "hush",
+"type": 1
+}, {
+"default": null,
+"exported": false,
+"name": "speakers",
+"type": 24
+}]
+base_type = &"Entity"

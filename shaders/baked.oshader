@@ -1,0 +1,28 @@
+// Surfaces lit by a baked lightmap. Each of its three colour channels is one light the game can change.
+shader_type spatial;
+
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rough_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D light_tex : source_color, filter_linear_mipmap;
+uniform vec3 color_r : source_color;
+uniform vec3 color_g : source_color;
+uniform vec3 color_b : source_color;
+uniform float power_r;
+uniform float power_g;
+uniform float power_b;
+uniform float uv_scale = 1.0;
+
+varying vec2 light_uv;
+
+void vertex() {
+	// The models keep their lightmap coordinates in a third set.
+	light_uv = CUSTOM0.xy;
+}
+
+void fragment() {
+	vec3 base = texture(albedo_tex, UV2 * uv_scale).rgb;
+	ALBEDO = base;
+	ROUGHNESS = mix(1.0, texture(rough_tex, UV2 * uv_scale).g, 0.75);
+	vec3 baked = texture(light_tex, light_uv).rgb;
+	EMISSION = base * (baked.r * color_r * power_r + baked.g * color_g * power_g + baked.b * color_b * power_b);
+}
