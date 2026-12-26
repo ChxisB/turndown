@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   release:
-    uses: ChxisB/orblit/.github/workflows/game-release.yml@fix/turndown-demo
+    uses: ChxisB/orblit/.github/workflows/game-release.yml@main
