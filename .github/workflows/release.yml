@@ -1,0 +1,15 @@
+name: Release
+
+# A v* tag publishes a new version. A pull request only builds it.
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: ChxisB/orblit/.github/workflows/game-release.yml@main
